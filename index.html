@@ -130,8 +130,6 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
 @keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.1);opacity:0}}
 .core .ico{width:auto;height:auto;border:0;background:none;color:var(--text)}
 .core .ico svg{width:40px;height:40px}
-.core.me{width:52%;background:#0d0c12;border:2px solid var(--soft);box-shadow:0 0 0 7px rgba(204,241,255,.07),0 30px 70px -20px rgba(43,165,214,.55)}
-.core.me img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .chip{position:absolute;transform:translate3d(calc(var(--px,0)*var(--dx,10px)),calc(var(--py,0)*var(--dy,10px)),0);transition:transform .5s var(--ease)}
 .chip-in{display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem .55rem .55rem;border-radius:18px;background:rgba(14,12,18,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line-strong);animation:float 6s ease-in-out infinite;animation-delay:var(--fd,0s);white-space:nowrap}
 .chip-in .ico{width:38px;height:38px;border-radius:12px}.chip-in .ico svg{width:20px;height:20px}
@@ -172,6 +170,11 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
 .about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:3rem 4.5rem}
 .about .story{font-size:clamp(1.05rem,1.5vw,1.2rem);max-width:60ch}
 .about .story p+p{margin-top:1.2rem;color:var(--muted)}
+.about-l{display:flex;flex-direction:column;gap:2.2rem}
+.me-photo{position:relative;margin:0;max-width:460px;border-radius:30px;padding:8px;border:1px solid var(--line-strong);background:linear-gradient(160deg,rgba(204,241,255,.14),rgba(43,165,214,.05));box-shadow:0 40px 90px -30px rgba(43,165,214,.55)}
+.me-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 22%;border-radius:23px;background:#0d0c12}
+.me-photo figcaption{position:absolute;left:22px;bottom:22px;right:22px;display:flex;flex-direction:column;gap:.15rem;padding:.7rem 1rem;border-radius:16px;background:rgba(9,9,13,.62);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.me-photo figcaption b{font:400 1.15rem/1.2 var(--display);color:var(--text)}
 .caps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .cap-i{padding:1.4rem;border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.015);transition:border-color .4s,transform .5s var(--ease),opacity .9s var(--ease) var(--d,0s)}
 .cap-i:hover{border-color:var(--line-strong);transform:translateY(-4px)}
@@ -446,7 +449,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
     </div>
     <div class="orbit" id="orbit">
       <svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><circle class="r1" cx="200" cy="200" r="118"/><circle class="r2" cx="200" cy="200" r="160"/><circle class="r3" cx="200" cy="200" r="196"/><g class="orb"><circle cx="200" cy="40" r="4"/></g><g class="orb o2"><circle cx="200" cy="4" r="3"/></g></svg>
-      <div class="core me" id="core"><img src="media/radwa.webp" alt="Portrait of Radwa Muhammed Ahmed" width="800" height="800" decoding="async" fetchpriority="high"></div>
+      <div class="core" id="core"></div>
       <div class="chip c1"><div class="chip-in" id="c1"></div></div>
       <div class="chip c2"><div class="chip-in" id="c2"></div></div>
       <div class="chip c3"><div class="chip-in" id="c3"></div></div>
@@ -460,10 +463,10 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
   <div class="wrap">
     <div class="sec-h rv"><div class="tt" id="icAbout"><h2 data-split>Strategy and creative, planned together.</h2></div><p>Each campaign below shows the brief I worked from, what I owned, and the content that went out.</p></div>
     <div class="about">
-      <div class="story rv">
+      <div class="about-l"><div class="story rv">
         <p>I'm a social media and content specialist with hands-on experience in social media management, content strategy, influencer partnerships and campaign management across skincare, SaaS, healthcare and education.</p>
         <p>I build organic social strategies, create the content, manage brand presence and coordinate influencer collaborations across U.S. and MENA markets. My work combines creative direction, market research and trend analysis with clear communication, so a brand objective becomes content people engage with.</p>
-      </div>
+      </div><figure class="me-photo rv"><img src="media/radwa.webp" alt="Portrait of Radwa Muhammed Ahmed" width="800" height="800" loading="lazy" decoding="async"><figcaption><b>Radwa Muhammed Ahmed</b>Social media &amp; content marketing specialist</figcaption></figure></div>
       <div class="caps" id="caps"></div>
     </div>
     <p class="sectors-l rv">Industries I have worked in</p>
@@ -752,6 +755,7 @@ $('#bg').innerHTML=`<div class="bgc sp hv rv">${ico('cap')}<h3>Education</h3><p>
 $('#toolsG').innerHTML=TOOLS.map((t,i)=>`<div class="tool sp hv rv" style="--d:${i*90}ms">${ico(t[0])}<h3>${esc(t[1])}</h3><ul>${t[2].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 $('#cl').innerHTML=CONTACT.map(c=>`<a class="sp hv" href="${c[3]}"${c[3].startsWith('http')?' target="_blank" rel="noopener"':''}>${ico(c[0])}<div><small>${esc(c[1])}</small><span class="v">${esc(c[2])}</span></div></a>`).join('');
 [['icAbout','sparkle'],['icCamp','megaphone'],['icCr','wand'],['icVid','play'],['icXp','users'],['icTools','layout']].forEach(([id,n])=>{$('#'+id).insertAdjacentHTML('afterbegin',ico(n,'big'))});
+$('#core').innerHTML=ico('play');
 const spark=ico('sparkle');
 const track=(arr)=>{const one=arr.map(s=>`<span class="t">${esc(s)}</span>${spark}`).join('');return one+one};
 $('#t1').innerHTML=track(SKILLS1);$('#t2').innerHTML=track(SKILLS2);
