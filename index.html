@@ -130,6 +130,8 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
 @keyframes ping{0%{transform:scale(1);opacity:.55}100%{transform:scale(2.1);opacity:0}}
 .core .ico{width:auto;height:auto;border:0;background:none;color:var(--text)}
 .core .ico svg{width:40px;height:40px}
+.core.me{width:52%;background:#0d0c12;border:2px solid var(--soft);box-shadow:0 0 0 7px rgba(204,241,255,.07),0 30px 70px -20px rgba(43,165,214,.55)}
+.core.me img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .chip{position:absolute;transform:translate3d(calc(var(--px,0)*var(--dx,10px)),calc(var(--py,0)*var(--dy,10px)),0);transition:transform .5s var(--ease)}
 .chip-in{display:flex;align-items:center;gap:.7rem;padding:.55rem 1rem .55rem .55rem;border-radius:18px;background:rgba(14,12,18,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line-strong);animation:float 6s ease-in-out infinite;animation-delay:var(--fd,0s);white-space:nowrap}
 .chip-in .ico{width:38px;height:38px;border-radius:12px}.chip-in .ico svg{width:20px;height:20px}
@@ -237,6 +239,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
 .L-split .info{position:sticky;top:100px}
 .L-split .media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .L-split .media .m:first-child{grid-column:1/-1}
+.L-split .media .vph+.m{grid-column:1/-1}
 .L-grid .cols{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:2rem 5rem;margin-bottom:3rem}
 .L-grid .media{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
 .L-grid .media.three{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -315,6 +318,42 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.8rem}
 .foot a{color:var(--soft)}
 
+/* real media: phone video players and design previews */
+.vph{margin:0;display:flex;flex-direction:column;align-items:center;gap:.9rem;min-width:0}
+.vph.span{grid-column:1/-1}
+.phone{position:relative;display:block;width:min(100%,290px);padding:8px;border-radius:40px;background:linear-gradient(150deg,#34303d,#0c0b11 55%,#1d1a25);border:1px solid var(--line-strong);box-shadow:0 50px 90px -40px rgba(43,165,214,.45),0 24px 50px -24px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.04);cursor:pointer;transition:transform .6s var(--ease),box-shadow .5s}
+.phone:hover{transform:translateY(-5px);box-shadow:0 60px 100px -40px rgba(43,165,214,.6),0 24px 50px -24px rgba(0,0,0,.9),inset 0 0 0 1px rgba(255,255,255,.04)}
+.phone .scr{position:relative;display:block;aspect-ratio:9/16;border-radius:32px;overflow:hidden;background:#000}
+.phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vp-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;display:none;place-items:center;background:rgba(9,9,13,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-strong)}
+.vp-play svg{width:30px;height:30px;fill:var(--text);margin-left:3px}
+.phone.paused .vp-play{display:grid}
+.vp-snd{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border-radius:99px;background:rgba(9,9,13,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-strong);font-size:.72rem;line-height:1;color:var(--text);transition:opacity .5s}
+.vp-snd svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.phone.paused .vp-snd{opacity:0}
+.phone.fade .vp-snd{opacity:0}
+.phone:hover .vp-snd,.phone:focus-visible .vp-snd{opacity:1}
+.vph figcaption{font-size:.82rem;line-height:1.4;color:var(--soft);letter-spacing:.02em;text-align:center;max-width:30ch}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:1.6rem;justify-content:center;align-items:start}
+.pair .vph:nth-child(2){margin-top:2.8rem}
+.L-cover .hero-m.pv{display:flex;justify-content:center;padding:.5rem 0}
+.L-cover .hero-m.pv .phone{width:min(100%,280px)}
+.shot{position:relative;display:block;width:100%;border-radius:18px;overflow:hidden;border:1px solid var(--line-strong);background:#0d0c12;cursor:zoom-in;text-align:left;transition:transform .6s var(--ease),border-color .4s,box-shadow .5s}
+.shot img{width:100%;height:auto;display:block;transition:transform .9s var(--ease)}
+.shot:hover{border-color:var(--mauve);transform:translateY(-4px);box-shadow:0 24px 50px -22px rgba(43,165,214,.55)}
+.shot:hover img{transform:scale(1.035)}
+.shot-c{position:absolute;left:0;right:0;bottom:0;padding:2.6rem 1.1rem .9rem;background:linear-gradient(to top,rgba(9,9,13,.88),transparent);font-size:.88rem;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .5s var(--ease)}
+.shot-c b{font-weight:500}
+.shot:hover .shot-c,.shot:focus-visible .shot-c{opacity:1;transform:none}
+.shot-z{position:absolute;right:.8rem;top:.8rem;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:rgba(9,9,13,.7);border:1px solid var(--line-strong);color:var(--text);opacity:0;transition:opacity .35s}
+.shot:hover .shot-z,.shot:focus-visible .shot-z{opacity:1}
+.shot-z svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.L-text .shot{margin-bottom:1.6rem}
+.more .shot{margin-top:.4rem;border-radius:12px}
+.more .shot-c{font-size:.8rem;padding:2rem .9rem .7rem}
+#lb img{max-width:min(1100px,100%);max-height:calc(100svh - 110px);width:auto;height:auto;object-fit:contain;border-radius:12px;border:1px solid var(--line-strong)}
+@media(hover:none){.shot-c,.shot-z{opacity:1;transform:none}.vp-snd{opacity:1}.phone.paused .vp-snd{opacity:0}}
+
 /* modals */
 .modal{position:fixed;inset:0;z-index:300;background:rgba(9,9,13,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.2rem;gap:.9rem}
 .modal[hidden]{display:none}
@@ -335,6 +374,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
   .L-split .info,.L-cover .hero-m{position:static}.L-split.flip .info{order:0}
   .tools{grid-template-columns:repeat(2,minmax(0,1fr))}
   .more,.gal,.vgrid,.L-cover .rest,.bg{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pair .vph:nth-child(2){margin-top:2rem}
 }
 @media(max-width:720px){
   .nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--ink);border-bottom:1px solid var(--line)}
@@ -348,6 +388,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
   .hero h1{font-size:clamp(2.4rem,11.5vw,3.5rem)}
   .c1{left:-2%}.c2{right:-2%}.c3{left:2%}
   .chip small{display:none}
+  .pair{grid-template-columns:1fr}
+  .pair .vph:nth-child(2){margin-top:0}
+  .pair .phone{width:min(100%,280px)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -397,9 +440,9 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
         <div><b><span data-count="5" data-hero>5</span> platforms</b>Instagram, TikTok, Facebook, YouTube, LinkedIn</div>
       </div>
     </div>
-    <div class="orbit" id="orbit" aria-hidden="true">
-      <svg class="rings" viewBox="0 0 400 400"><circle class="r1" cx="200" cy="200" r="118"/><circle class="r2" cx="200" cy="200" r="160"/><circle class="r3" cx="200" cy="200" r="196"/><g class="orb"><circle cx="200" cy="40" r="4"/></g><g class="orb o2"><circle cx="200" cy="4" r="3"/></g></svg>
-      <div class="core" id="core"></div>
+    <div class="orbit" id="orbit">
+      <svg class="rings" viewBox="0 0 400 400" aria-hidden="true"><circle class="r1" cx="200" cy="200" r="118"/><circle class="r2" cx="200" cy="200" r="160"/><circle class="r3" cx="200" cy="200" r="196"/><g class="orb"><circle cx="200" cy="40" r="4"/></g><g class="orb o2"><circle cx="200" cy="4" r="3"/></g></svg>
+      <div class="core me" id="core"><img src="media/radwa.webp" alt="Portrait of Radwa Muhammed Ahmed" width="800" height="800" decoding="async" fetchpriority="high"></div>
       <div class="chip c1"><div class="chip-in" id="c1"></div></div>
       <div class="chip c2"><div class="chip-in" id="c2"></div></div>
       <div class="chip c3"><div class="chip-in" id="c3"></div></div>
@@ -486,6 +529,11 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
   <p class="hint">Tap a phone to play its video. Use the arrows at the bottom of the player to move between pages.</p>
 </div>
 
+<div class="modal" id="lb" role="dialog" aria-modal="true" aria-label="Design preview" hidden>
+  <div class="bar"><span id="lbT"></span><div><button id="lbX" type="button">Close</button></div></div>
+  <img id="lbI" alt="">
+</div>
+
 <script>
 document.documentElement.classList.add('js');
 const CANVA='https://www.canva.com/design/DAG0z_LzShY/pbuJLM9PEMfEldLJ6tHB-A/view';
@@ -547,6 +595,7 @@ const CASES=[
  {id:'nut',icon:'leaf',cat:'skin',layout:'cover',name:'NUT Botanicals',meta:['Skincare brand','Instagram, Facebook, TikTok','Campaigns, UGC, influencers, AI video'],
   paras:['I managed NUT Botanicals’ Instagram and Facebook accounts, developed carousel and Reel scripts, and oversaw content execution from planning to final delivery. I owned the content calendar, publishing schedule and day-to-day follow-ups so campaigns stayed aligned with brand strategy and performance goals. I also coordinated influencer collaborations and UGC campaigns, handling communication, feedback and delivery tracking.',
          'Alongside social, I led e-commerce website content and creative direction with the web developer: planning website sections, creating product and model visuals, guiding product placement and promotional layouts, and writing creative briefs for a consistent brand experience.'],
+  vids:[{src:'media/nut-teaser',cap:'Christmas teaser, AI-generated video'},{src:'media/nut-offer',cap:'Doctor collaboration: offer video'}],
   links:[['February content plan','Google Drive','https://drive.google.com/file/d/1qYCGR1TX1rvHtT-7uaX32x57WS-RTLlh/view?usp=sharing'],['January content plan','Google Drive','https://drive.google.com/file/d/1ZLiSLoqKh86-gPUcrX7TQNy6LvrPYEM1/view?usp=sharing'],['August content plan','Google Drive','https://drive.google.com/file/d/15V64_6wyrANYpc-Wk6s5URxXZdxh5FF-/view?usp=sharing'],['Nut Birthday campaign','Google Drive','https://drive.google.com/file/d/1B9kYPHRoObe_0XFStxWARgoNIE1wzsT0/view?usp=sharing'],['nutbotanicals.com, e-commerce website','Website','https://nutbotanicals.com'],['@nutbotanicals','Instagram','https://www.instagram.com/nutbotanicals/']],
   media:[{t:'img',p:'p17',cap:'Social designs, set 1',alt:'Grid of eight NUT Botanicals social designs featuring serums and micellar water'},
          {t:'vid',p:'p9',page:9,cap:'TikTok and Reels created by me'},{t:'vid',p:'p12',page:12,cap:'Reels, set 1'},{t:'vid',p:'p13',page:13,cap:'Reels, set 2'},
@@ -561,38 +610,42 @@ const CASES=[
  {id:'eternal',icon:'sparkle',cat:'health',layout:'grid',name:'Eternal Hair & Esthetics',meta:['Hair restoration and aesthetics clinic, New Jersey','Instagram, Facebook','Reels, carousels, promotions'],
   paras:['I managed social media marketing and content strategy for Eternal Hair & Aesthetics, creating content that explained treatments and services in a clear, approachable way. I developed Instagram and Facebook reels, carousels and promotional campaigns for hair restoration and aesthetic services.'],
   chips:['DFI','FUE','SmartGraft','PRP','Keralase','Beard and eyebrow restoration','Medical aesthetics'],
+  vids:[{src:'media/eternal-reel',cap:'Reel: what happens during a filler appointment'}],
   links:[['@eternal_hairesthetics','Instagram','https://www.instagram.com/eternal_hairesthetics/']],
   media:[{t:'vid',p:'p29',page:29,cap:'Reels, set 1'},{t:'vid',p:'p30',page:30,cap:'Reels, set 2'},{t:'img',p:'p31',cap:'Stories and reach',alt:'Instagram stories and profile for Eternal Hair and Esthetics'}],three:true},
  {id:'newhope',icon:'plusheart',cat:'health',layout:'split',flip:true,name:'New Hope Mental Health Clinic',meta:['Mental health clinic, Marlboro, New Jersey','Facebook, Instagram','Brand identity, awareness campaigns'],
   paras:['I managed marketing and content strategy for New Hope Mental Health Clinic: building the clinic’s brand identity, creating campaign content and running awareness initiatives that promote therapy services. I developed Facebook and Instagram campaigns, carousels and reels around PTSD Awareness Month, men’s mental health and domestic violence awareness.'],
   chips:['PTSD Awareness Month','Men’s mental health','Domestic violence awareness'],
+  vids:[{src:'media/newhope-reel',cap:'Reel: clinic opening and tour'}],
   links:[['newhopementalhealth.com','Website','https://newhopementalhealth.com/'],['@newhopecenter.nj','Instagram','https://www.instagram.com/newhopecenter.nj/']],
   media:[{t:'vid',p:'p53',page:53,cap:'Community and awareness reels'}]},
  {id:'livewell',icon:'leaf',cat:'skin',layout:'cover',name:'LiveWell Earth',meta:['Longevity and wellness brand, U.S.','Instagram','Reels, carousels, educational posts'],
   paras:['I managed social media marketing and content strategy for LiveWell Earth, a U.S.-based wellness brand focused on everyday health and well-being. I developed lifestyle-driven content that translated product benefits and wellness concepts into clear, relatable messaging, with reels, carousels, educational posts and promotional campaigns on focus, energy, relaxation, recovery and daily routines.'],
+  vids:[{src:'media/livewell-reel',cap:'Product reel: Skyrest magnesium body lotion'}],
   links:[['@livewellearths','Instagram','https://www.instagram.com/livewellearths/']],
   media:[{t:'img',p:'p57',cap:'Carousel 1',alt:'LiveWell Earth dopamine patches carousel slides'},{t:'vid',p:'p55',page:55,cap:'Reels, set 1'},{t:'vid',p:'p56',page:56,cap:'Reels, set 2'},{t:'img',p:'p58',cap:'Carousels 2 and 3',alt:'LiveWell Earth carousel slides about an evening routine and botanical ingredients'}]},
  {id:'gonovo',icon:'layout',cat:'tech',layout:'grid',name:'Gonovo',meta:['Custom-coded websites and mobile apps, London','LinkedIn, Instagram','Portfolio, social content, SEO plan'],
   paras:['I led marketing and content development for Gonovo, a London-based tech company: creating its GCC-focused portfolio, crafting social media content and managing LinkedIn and Instagram campaigns. I built structured captions, designed visuals and prepared business lead lists with full contact data to support sales outreach.'],
   links:[['Company portfolio','Google Drive','https://drive.google.com/file/d/1i8L6CpitbyjRf1CDM9KKjA7QMNB303rp/view?usp=sharing'],['Social media posts','Google Docs','https://docs.google.com/document/d/1-EIkteom0MpXshgB8GZKHSg4tPIDpB3V8lKBzmA_dhM/edit?usp=sharing'],['SEO plan','Google Docs','https://docs.google.com/document/d/1ALdiF2g6gbZwRKWLL42be_H8DA7lCDDNDYVy3NEa0zY/edit?usp=sharing'],['@gonovo.tech','Instagram','https://www.instagram.com/gonovo.tech']],
-  media:[{t:'img',p:'p48',cap:'Social designs, set 1',alt:'Gonovo social designs about custom-coded websites and mobile apps'},{t:'img',p:'p49',cap:'Social designs, set 2',alt:'Gonovo social designs for mobile apps, e-commerce and web design'}]},
+  media:[{t:'img',src:'media/gonovo-mobile-apps.webp',w:1400,h:1400,cap:'Mobile apps: “Outdated apps lose users”',alt:'Gonovo social design with the headline Outdated apps lose users and a mobile shopping app mockup'},{t:'img',src:'media/gonovo-ecommerce.webp',w:1400,h:1400,cap:'E-commerce: “Game on. Sales up.”',alt:'Gonovo social design with the headline Game on, sales up and an online sneaker store on a laptop and tablet'}]},
  {id:'avely',icon:'wand',cat:'tech',layout:'text',name:'Avely AI Image Enhancer',meta:['AI image-enhancement product','Gen Z and GCC content creators','Pre-launch campaign, brand identity'],
   paras:['I managed the pre-launch marketing campaign and brand identity for Avely, an AI-powered image enhancer for Gen Z and GCC-based content creators. My role included crafting a teaser campaign, defining the visual identity and running audience research to build a UX-driven narrative that positioned Avely as a next-generation creative tool.'],
-  links:[['Pre-launch campaign','Google Drive','https://drive.google.com/file/d/1FAGhW9xpZ_lah8rOrXt1idKrKJnrxfeH/view?usp=sharing'],['Brand identity','Google Drive','https://drive.google.com/file/d/1fcIjuwdwIH7ZfQNqjQolHNUXrMQ18Y13/view?usp=sharing']],media:[]}
+  links:[['Pre-launch campaign','Google Drive','https://drive.google.com/file/d/1FAGhW9xpZ_lah8rOrXt1idKrKJnrxfeH/view?usp=sharing'],['Brand identity','Google Drive','https://drive.google.com/file/d/1fcIjuwdwIH7ZfQNqjQolHNUXrMQ18Y13/view?usp=sharing']],
+  media:[{t:'img',src:'media/avely-visual-identity.webp',w:1009,h:615,cap:'Visual identity',alt:'Avely visual identity: purple logo on stationery, folders, a keyring, tape and cards'}]}
 ];
 
 const MORE=[
  {cat:'tech',ic:'layout',name:'Nexus Design Studios',k:'Creative digital agency',p:'I contributed to portfolio building and client deliverables: preparing client-facing project portfolios, structuring case studies and assisting with marketing collateral.',links:[['Company portfolio','https://drive.google.com/file/d/17MsXm-CaZd1txGtHr9_UQ800UdALcH3D/view?usp=sharing'],['Instagram','https://www.instagram.com/nexus.designstudios/']],img:{p:'p51',cap:'Case study slides',alt:'Nexus Design Studios case study slides for KM Parfumerie and Evra Cafe'}},
  {cat:'edu',ic:'layout',name:'Alyousr Marble & Granite',k:'Marble and granite supplier since 1981',p:'I developed monthly social media content plans highlighting the company’s expertise in supplying and installing marble and granite.',links:[['Facebook','https://www.facebook.com/Alyousrformarble/']],img:{p:'p32',cap:'Monthly content plans',alt:'Monthly social media content plan layouts for Alyousr Marble and Granite'}},
+ {cat:'edu',ic:'cap',name:'Cordoba Arabic School',k:'Arabic school, Berlin',p:'Content plans for a Berlin-based Arabic school for boys and girls.',links:[['Content plan, part 1','https://drive.google.com/file/d/1w3karfN3FZgw56u7BGDzEesNQPVLWbhv/view?usp=sharing'],['Content plan, part 2','https://drive.google.com/file/d/1WtZEUOMz0A9WE-xNnJvCRCL1zbsvbVQg/view?usp=sharing']],img:{src:'media/cordoba-open-day.webp',w:1400,h:1400,cap:'Open day, 30-year celebration post',alt:'Cordoba school open day post in Arabic celebrating 30 years, with a smiling boy reading a book'}},
+ {cat:'tech',ic:'layout',name:'MyClicx',k:'Web and app development agency',p:'Client project for a web and app development agency specialising in website and app design, hosting and domains.',links:[['Company portfolio','https://drive.google.com/file/d/14JTQ7dVis0OyLpEBD_12TgC7F6h_RwCl/view?usp=sharing'],['Instagram','https://www.instagram.com/myclicx/']],img:{src:'media/myclicx.webp',w:1009,h:615,cap:'App development post',alt:'MyClicx post: Build your dream app, with a finance app on a phone'}},
+ {cat:'tech',ic:'bag',name:'Swift Distribution',k:'Amazon eCommerce services',p:'Client project for a full-service eCommerce company that helps brands grow on Amazon and reach new markets.',links:[['swiftdist.com','https://swiftdist.com/']],img:{src:'media/swift-distribution.webp',w:1009,h:615,cap:'Amazon Seller Support post',alt:'Swift Distribution post: Need a faster response from Amazon Seller Support, with a robot mascot at a laptop'}},
  {cat:'tech',ic:'chart',name:'MasrPay',k:'Mobile payment app',p:'I built a full digital marketing plan for the mobile payment gateway, including social media campaigns and target audience research.',links:[['Marketing plan','https://drive.google.com/file/d/1iTN6iY__5owCPMSf5FuMDR8CHKe4Zr10/view?usp=sharing']]},
  {cat:'tech',ic:'chart',name:'Globalpay',k:'FinTech company',p:'I created and managed tailored social media content focused on brand awareness, customer engagement and digital presence, with platform-specific strategies, visual designs and copywriting.',links:[['Content plan','https://drive.google.com/file/d/1V9fxpIUXrNNQxPKdgxTZqT_oEdzmqURF/view']]},
- {cat:'edu',ic:'cap',name:'Cordoba Arabic School',k:'Arabic school, Berlin',p:'Content plans for a Berlin-based Arabic school for boys and girls.',links:[['Content plan, part 1','https://drive.google.com/file/d/1w3karfN3FZgw56u7BGDzEesNQPVLWbhv/view?usp=sharing'],['Content plan, part 2','https://drive.google.com/file/d/1WtZEUOMz0A9WE-xNnJvCRCL1zbsvbVQg/view?usp=sharing']]},
  {cat:'tech',ic:'globe',name:'VOLO Travel Agency',k:'Travel agency',p:'I created a social media content plan promoting tour packages, visa services and internal and external trips, with targeted posts and campaigns to lift engagement.',links:[['Content plan','https://drive.google.com/file/d/1a-GyuM36NQREowdAfEOVe0eznJRjIBdk/view?usp=sharing']]},
- {cat:'tech',ic:'layout',name:'MyClicx',k:'Web and app development agency',p:'Client project for a web and app development agency specialising in website and app design, hosting and domains.',links:[['Company portfolio','https://drive.google.com/file/d/14JTQ7dVis0OyLpEBD_12TgC7F6h_RwCl/view?usp=sharing'],['Instagram','https://www.instagram.com/myclicx/']]},
  {cat:'tech',ic:'pen',name:'Blue Software House',k:'Software house',p:'Client project for a software house offering web development, web apps, hosting, internal software and marketing services. I also wrote professional blog articles for its website, focused on industry insights, brand positioning and SEO.',links:[['blue202labs.com','http://www.blue202labs.com'],['Blogs for Blue202Labs','https://drive.google.com/file/d/1e2EWHHXyDKNWzmhzBgvTSWASrh_7PQky/view?usp=sharing']]},
  {cat:'tech',ic:'globe',name:'Steeyr',k:'Peer-to-peer car rental platform',p:'Client project for a platform that lets people rent out unused vehicles and earn from underused assets.',links:[['steeyr.com','https://steeyr.com']]},
- {cat:'tech',ic:'calendar',name:'Ticketeer',k:'Event ticketing platform',p:'Client project for an event management platform for ticketing reservations and event tracking.',links:[['Instagram','https://www.instagram.com/theticketeer/']]},
- {cat:'tech',ic:'bag',name:'Swift Distribution',k:'Amazon eCommerce services',p:'Client project for a full-service eCommerce company that helps brands grow on Amazon and reach new markets.',links:[['swiftdist.com','https://swiftdist.com/']]}
+ {cat:'tech',ic:'calendar',name:'Ticketeer',k:'Event ticketing platform',p:'Client project for an event management platform for ticketing reservations and event tracking.',links:[['Instagram','https://www.instagram.com/theticketeer/']]}
 ];
 
 const CREATIVE=[
@@ -619,8 +672,8 @@ const VIDEOS=[
 const JOBS=[
  {ic:'leaf',t:'Social Media & Influencer Marketing',c:'NUT Botanicals Skincare Brand',d:'10/2025 – Present',
   b:['Manage Instagram, TikTok and Facebook content for a skincare brand, including campaign and Reels concepts.','Plan monthly content calendars for product launches, offers and seasonal campaigns.','Coordinate UGC, influencer, creator and doctor collaborations; prepare ad briefs aligned with brand tone.'],tags:['Instagram','TikTok','Facebook','UGC','Doctor collaborations']},
- {ic:'plusheart',t:'Marketing Project Coordinator',c:'New Hope Mental Health Clinic',d:'04/2025 – 09/2025 · Remote, project-based',
-  b:['Coordinated marketing and content tasks for a New Jersey-based mental health clinic, including monthly planning.','Created social media posts, flyers and brochures on mental health, therapy and awareness topics.','Ensured all content followed a professional healthcare tone tailored to the U.S. market.'],tags:['Healthcare','U.S. market','Awareness campaigns']},
+ {ic:'plusheart',t:'Marketing Project Coordinator',c:'New Hope Mental Health Clinic',d:'04/2025 – Present · Remote, project-based',
+  b:['Coordinate marketing and content tasks for a New Jersey-based mental health clinic, including monthly planning.','Create social media posts, flyers and brochures on mental health, therapy and awareness topics.','Ensure all content follows a professional healthcare tone tailored to the U.S. market.'],tags:['Healthcare','U.S. market','Awareness campaigns']},
  {ic:'layout',t:'Content & Social Media Specialist',c:'Nexus Design Studios Agency',d:'04/2025 – 09/2025',
   b:['Managed content creation for multiple client accounts across education, AI and service-based brands.','Developed content plans, captions, scripts and Reels, TikTok and Facebook concepts tailored to each audience.','Conducted trend research and competitor analysis to guide content planning and creative direction.'],tags:['Content plans','Scripts','Trend research']},
  {ic:'chat',t:'Social Media Specialist',c:'BlueLabs Marketing Agency',d:'08/2024 – 03/2025',
@@ -637,7 +690,13 @@ const TOOLS=[
 const CONTACT=[['mail','Email','radwamuhammed6@gmail.com','mailto:radwamuhammed6@gmail.com'],['phone','Phone','+20 1019553807','tel:+201019553807'],['linkedin','LinkedIn','linkedin.com/in/radwa-muhammed-1055031ba','https://linkedin.com/in/radwa-muhammed-1055031ba'],['play','Full portfolio on Canva','View all designs and videos',CANVA]];
 
 /* ---------- render ---------- */
+const ZOOM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
+const SPK_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
+const shot=(m,extra='')=>`<button type="button" class="shot${extra}" data-full="${m.src}" data-cap="${esc(m.cap)}" aria-label="View larger: ${esc(m.cap)}"><img src="${m.src}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"><span class="shot-c"><b>${esc(m.cap)}</b></span><span class="shot-z">${ZOOM}</span></button>`;
+const phone=(v,extra='')=>`<figure class="vph${extra}"><button type="button" class="phone paused" data-vid aria-pressed="false" aria-label="Turn sound on or off: ${esc(v.cap)}"><span class="scr"><video src="${v.src}.mp4" poster="${v.src}.jpg" muted loop playsinline preload="none" disablepictureinpicture></video><span class="vp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vp-snd">${SPK}<b>Tap for sound</b></span></span></button><figcaption>${esc(v.cap)}</figcaption></figure>`;
 const media=(m,extra='')=>{
+  if(m.src&&m.t!=='vid')return shot(m,extra);
   const pg=m.page||+String(m.p).replace(/\D/g,''),vid=m.t==='vid';
   return `<a class="m ${vid?'m-vid':'m-view'}${extra}" href="${CANVA}#${pg}" target="_blank" rel="noopener"${vid?` data-play="${pg}" data-title="${esc(m.title||m.cap)}"`:''} aria-label="${vid?'Play videos':'See designs on Canva'}: ${esc(m.cap)}"><span class="mi">${ico(vid?'play':'layout')}</span><span class="mc"><b>${esc(m.cap)}</b><small>${vid?'Play the videos':'See the designs on Canva'}</small></span><span class="go-i">${ico('link')}</span></a>`;
 };
@@ -648,21 +707,24 @@ const head=c=>`<div class="case-h hv">${ico(c.icon,'big')}<h3>${esc(c.name)}</h3
 function renderCase(c){
   const ms=c.media.map(m=>({...m,title:c.name+': '+m.cap}));
   let h=`<article class="case L-${c.layout}${c.flip?' flip':''} rv" data-cat="${c.cat}" id="c-${c.id}">`;
+  const vs=(c.vids||[]).map(v=>phone(v)).join('');
   if(c.layout==='cover'){
-    h+=`<div class="cols"><div class="hero-m">${media(ms[0])}</div><div class="info">${head(c)}${infoIn(c)}${linkList(c.links)}</div></div>`;
-    if(ms.length>1)h+=`<div class="rest">${ms.slice(1).map(m=>media(m)).join('')}</div>`;
+    const lead=c.vids?`<div class="hero-m pv">${c.vids.length>1?`<div class="pair">${vs}</div>`:vs}</div>`:`<div class="hero-m">${media(ms[0])}</div>`;
+    h+=`<div class="cols">${lead}<div class="info">${head(c)}${infoIn(c)}${linkList(c.links)}</div></div>`;
+    const rest=c.vids?ms:ms.slice(1);
+    if(rest.length)h+=`<div class="rest">${rest.map(m=>media(m)).join('')}</div>`;
   }else if(c.layout==='split'){
-    h+=`<div class="cols"><div class="info">${head(c)}${infoIn(c)}${linkList(c.links)}</div><div class="media">${ms.map(m=>media(m)).join('')}</div></div>`;
+    h+=`<div class="cols"><div class="info">${head(c)}${infoIn(c)}${linkList(c.links)}</div><div class="media">${(c.vids||[]).map(v=>phone(v,' span')).join('')}${ms.map(m=>media(m)).join('')}</div></div>`;
   }else if(c.layout==='grid'){
-    h+=`<div class="cols"><div>${head(c)}${info(c)}</div><div>${linkList(c.links)}</div></div><div class="media${c.three?' three':''}">${ms.map(m=>media(m)).join('')}</div>`;
+    h+=`<div class="cols"><div>${head(c)}${info(c)}</div><div>${vs}${linkList(c.links)}</div></div><div class="media${c.three?' three':''}">${ms.map(m=>media(m)).join('')}</div>`;
   }else{
-    h+=`<div class="cols"><div>${head(c)}${info(c)}</div><div>${linkList(c.links)}</div></div>`;
+    h+=`<div class="cols"><div>${head(c)}${info(c)}</div><div>${ms.map(m=>media(m)).join('')}${linkList(c.links)}</div></div>`;
   }
   return h+'</article>';
 }
 function renderMore(m,i){
   const lk=m.links.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${esc(l[0])}</a>`).join('');
-  return `<article class="sp hv rv" style="--d:${(i%3)*90}ms" data-cat="${m.cat}"><div class="mh">${ico(m.ic)}<h4>${esc(m.name)}</h4></div><div class="k">${esc(m.k)}</div><p>${esc(m.p)}</p>${m.img?media({t:'img',p:m.img.p,cap:m.img.cap,alt:m.img.alt}):''}<div class="lk">${lk}</div></article>`;
+  return `<article class="sp hv rv" style="--d:${(i%3)*90}ms" data-cat="${m.cat}"><div class="mh">${ico(m.ic)}<h4>${esc(m.name)}</h4></div><div class="k">${esc(m.k)}</div><p>${esc(m.p)}</p>${m.img?media({t:'img',...m.img}):''}<div class="lk">${lk}</div></article>`;
 }
 function mkFilters(el,groups,cb){
   el.innerHTML=Object.entries(groups).map(([k,v],i)=>`<button type="button" data-f="${k}" aria-pressed="${i===0}">${esc(v)}</button>`).join('');
@@ -690,7 +752,6 @@ $('#cl').innerHTML=CONTACT.map(c=>`<a class="sp hv" href="${c[3]}"${c[3].startsW
 const spark=ico('sparkle');
 const track=(arr)=>{const one=arr.map(s=>`<span class="t">${esc(s)}</span>${spark}`).join('');return one+one};
 $('#t1').innerHTML=track(SKILLS1);$('#t2').innerHTML=track(SKILLS2);
-$('#core').innerHTML=ico('play');
 const CH={c1:['eye','10,500+','views on a top-performing reel'],c2:['clock','13+ hours','watch time on a single reel'],c3:['users','UGC and influencers','creator and doctor collaborations'],c4:['wand','AI videos','teaser and product videos'],c5:['chat','Arabic and English','content for two audiences']};
 Object.entries(CH).forEach(([k,v])=>{$('#'+k).innerHTML=`${ico(v[0])}<div><b>${v[1]}</b><small>${v[2]}</small></div>`});
 $$('[data-split]').forEach(el=>{const t=el.textContent;el.setAttribute('aria-label',t);el.innerHTML=t.split(' ').map((w,i)=>`<span class="w" aria-hidden="true"><span style="transition-delay:${i*70}ms">${esc(w)}</span></span>`).join(' ')});
@@ -709,7 +770,38 @@ document.addEventListener('click',e=>{
   if(e.target===$('#player'))closeModal(e.target);
 });
 $('#pClose').addEventListener('click',()=>closeModal($('#player')));
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#player').hidden)closeModal($('#player'))}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#player').hidden)closeModal($('#player'));if(!$('#lb').hidden)closeLb()}});
+function closeLb(){$('#lbI').removeAttribute('src');closeModal($('#lb'))}
+document.addEventListener('click',e=>{
+  const sh=e.target.closest('[data-full]');
+  if(sh){$('#lbI').src=sh.dataset.full;$('#lbI').alt=sh.querySelector('img').alt;$('#lbT').textContent=sh.dataset.cap;openModal($('#lb'),$('#lbX'));return}
+  if(e.target===$('#lb'))closeLb();
+});
+$('#lbX').addEventListener('click',closeLb);
+
+/* phone videos: play muted while on screen, tap for sound */
+const PH=$$('.phone[data-vid]');
+function phUI(b){
+  const v=$('video',b),snd=$('.vp-snd',b);
+  b.classList.toggle('paused',v.paused);
+  b.setAttribute('aria-pressed',String(!v.muted&&!v.paused));
+  snd.innerHTML=(v.muted?SPK:SPK_ON)+'<b>'+(v.muted?'Tap for sound':'Sound on')+'</b>';
+}
+PH.forEach(b=>{const v=$('video',b);['play','pause','volumechange'].forEach(ev=>v.addEventListener(ev,()=>phUI(b)))});
+PH.forEach(b=>b.addEventListener('click',()=>{
+  const v=$('video',b);
+  if(v.paused){PH.forEach(o=>{if(o!==b)$('video',o).muted=true});v.muted=false;v.play().catch(()=>{v.muted=true})}
+  else if(v.muted){PH.forEach(o=>{if(o!==b)$('video',o).muted=true});v.muted=false}
+  else v.muted=true;
+}));
+if('IntersectionObserver' in window){
+  const vio=new IntersectionObserver(es=>es.forEach(x=>{
+    const v=x.target;
+    if(x.isIntersecting){if(!REDUCE)v.play().catch(()=>{})}
+    else{v.pause();v.muted=true}
+  }),{threshold:.4});
+  PH.forEach(b=>vio.observe($('video',b)));
+}
 
 /* reveal on scroll */
 if('IntersectionObserver' in window){
