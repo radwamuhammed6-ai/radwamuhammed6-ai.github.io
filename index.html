@@ -327,12 +327,15 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
 .phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .vp-play{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;display:none;place-items:center;background:rgba(9,9,13,.6);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-strong)}
 .vp-play svg{width:30px;height:30px;fill:var(--text);margin-left:3px}
-.phone.paused .vp-play{display:grid}
-.vp-snd{position:absolute;right:10px;bottom:10px;display:flex;align-items:center;gap:.4rem;padding:.4rem .75rem;border-radius:99px;background:rgba(9,9,13,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid var(--line-strong);font-size:.72rem;line-height:1;color:var(--text);transition:opacity .5s}
-.vp-snd svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.phone.paused .vp-snd{opacity:0}
-.phone.fade .vp-snd{opacity:0}
-.phone:hover .vp-snd,.phone:focus-visible .vp-snd{opacity:1}
+.phone.snd.paused .vp-play{display:grid}
+.vp-cta{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:.55rem;padding:.7rem 1.15rem;border-radius:99px;background:rgba(9,9,13,.8);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--soft);font-size:.88rem;font-weight:500;line-height:1;white-space:nowrap;color:var(--text);box-shadow:0 10px 30px -10px rgba(0,0,0,.8);animation:cta 2.8s ease-in-out infinite;transition:opacity .3s,background .3s,color .3s}
+.vp-cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.phone:hover .vp-cta{background:var(--text);color:var(--ink)}
+.phone.snd .vp-cta{display:none}
+@keyframes cta{50%{transform:translateX(-50%) translateY(-4px)}}
+.vp-bar{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.22);opacity:0;transition:opacity .3s}
+.vp-bar i{display:block;height:100%;background:var(--text);transform:scaleX(0);transform-origin:left}
+.phone.snd .vp-bar{opacity:1}
 .vph figcaption{font-size:.82rem;line-height:1.4;color:var(--soft);letter-spacing:.02em;text-align:center;max-width:30ch}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:1.6rem;justify-content:center;align-items:start}
 .pair .vph:nth-child(2){margin-top:2.8rem}
@@ -352,7 +355,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
 .more .shot{margin-top:.4rem;border-radius:12px}
 .more .shot-c{font-size:.8rem;padding:2rem .9rem .7rem}
 #lb img{max-width:min(1100px,100%);max-height:calc(100svh - 110px);width:auto;height:auto;object-fit:contain;border-radius:12px;border:1px solid var(--line-strong)}
-@media(hover:none){.shot-c,.shot-z{opacity:1;transform:none}.vp-snd{opacity:1}.phone.paused .vp-snd{opacity:0}}
+@media(hover:none){.shot-c,.shot-z{opacity:1;transform:none}}
 
 /* modals */
 .modal{position:fixed;inset:0;z-index:300;background:rgba(9,9,13,.95);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:1.2rem;gap:.9rem}
@@ -393,6 +396,7 @@ h1,h2,h3{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-
   .pair .phone{width:min(100%,280px)}
 }
 @media(prefers-reduced-motion:reduce){
+  .vp-cta{animation:none}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .js .hero h1 .ln span,.js .w>span{transform:none}
@@ -691,10 +695,9 @@ const CONTACT=[['mail','Email','radwamuhammed6@gmail.com','mailto:radwamuhammed6
 
 /* ---------- render ---------- */
 const ZOOM='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
-const SPK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>';
 const SPK_ON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>';
 const shot=(m,extra='')=>`<button type="button" class="shot${extra}" data-full="${m.src}" data-cap="${esc(m.cap)}" aria-label="View larger: ${esc(m.cap)}"><img src="${m.src}" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" loading="lazy" decoding="async"><span class="shot-c"><b>${esc(m.cap)}</b></span><span class="shot-z">${ZOOM}</span></button>`;
-const phone=(v,extra='')=>`<figure class="vph${extra}"><button type="button" class="phone paused" data-vid aria-pressed="false" aria-label="Turn sound on or off: ${esc(v.cap)}"><span class="scr"><video src="${v.src}.mp4" poster="${v.src}.jpg" muted loop playsinline preload="none" disablepictureinpicture></video><span class="vp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vp-snd">${SPK}<b>Tap for sound</b></span></span></button><figcaption>${esc(v.cap)}</figcaption></figure>`;
+const phone=(v,extra='')=>`<figure class="vph${extra}"><button type="button" class="phone paused" data-vid aria-pressed="false" aria-label="Play with sound: ${esc(v.cap)}"><span class="scr"><video src="${v.src}.mp4" poster="${v.src}.jpg" muted loop playsinline preload="none" disablepictureinpicture></video><span class="vp-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg></span><span class="vp-cta">${SPK_ON}<b>Play with sound</b></span><span class="vp-bar"><i></i></span></span></button><figcaption>${esc(v.cap)}</figcaption></figure>`;
 const media=(m,extra='')=>{
   if(m.src&&m.t!=='vid')return shot(m,extra);
   const pg=m.page||+String(m.p).replace(/\D/g,''),vid=m.t==='vid';
@@ -779,26 +782,34 @@ document.addEventListener('click',e=>{
 });
 $('#lbX').addEventListener('click',closeLb);
 
-/* phone videos: play muted while on screen, tap for sound */
+/* phone videos: muted preview while on screen; one tap plays from the start with sound */
 const PH=$$('.phone[data-vid]');
+function phPreview(b){const v=$('video',b);v.loop=true;v.muted=true}
 function phUI(b){
-  const v=$('video',b),snd=$('.vp-snd',b);
+  const v=$('video',b);
+  b.classList.toggle('snd',!v.muted);
   b.classList.toggle('paused',v.paused);
   b.setAttribute('aria-pressed',String(!v.muted&&!v.paused));
-  snd.innerHTML=(v.muted?SPK:SPK_ON)+'<b>'+(v.muted?'Tap for sound':'Sound on')+'</b>';
+  b.setAttribute('aria-label',(v.muted?'Play with sound: ':v.paused?'Resume: ':'Pause: ')+b.nextElementSibling.textContent);
 }
-PH.forEach(b=>{const v=$('video',b);['play','pause','volumechange'].forEach(ev=>v.addEventListener(ev,()=>phUI(b)))});
-PH.forEach(b=>b.addEventListener('click',()=>{
-  const v=$('video',b);
-  if(v.paused){PH.forEach(o=>{if(o!==b)$('video',o).muted=true});v.muted=false;v.play().catch(()=>{v.muted=true})}
-  else if(v.muted){PH.forEach(o=>{if(o!==b)$('video',o).muted=true});v.muted=false}
-  else v.muted=true;
-}));
+PH.forEach(b=>{
+  const v=$('video',b),bar=$('.vp-bar i',b);
+  ['play','pause','volumechange'].forEach(ev=>v.addEventListener(ev,()=>phUI(b)));
+  v.addEventListener('timeupdate',()=>{if(v.duration)bar.style.transform='scaleX('+(v.currentTime/v.duration)+')'});
+  v.addEventListener('ended',()=>{phPreview(b);v.currentTime=0;v.play().catch(()=>{})});
+  b.addEventListener('click',()=>{
+    if(v.muted){
+      PH.forEach(o=>{if(o!==b)phPreview(o)});
+      v.loop=false;v.muted=false;v.currentTime=0;
+      v.play().catch(()=>{phPreview(b)});
+    }else if(v.paused)v.play();else v.pause();
+  });
+});
 if('IntersectionObserver' in window){
   const vio=new IntersectionObserver(es=>es.forEach(x=>{
     const v=x.target;
     if(x.isIntersecting){if(!REDUCE)v.play().catch(()=>{})}
-    else{v.pause();v.muted=true}
+    else{v.pause();phPreview(PH.find(b=>$('video',b)===v))}
   }),{threshold:.4});
   PH.forEach(b=>vio.observe($('video',b)));
 }
